@@ -144,7 +144,7 @@ body > footer .help a { display: inline; min-height: 0; text-decoration: underli
    action is the one solid button on a screen; the footer says who this is, and on a phone its links sit in two even
    columns instead of rows that orphan one word. */
 nav.top .links a.pill { background: transparent; color: var(--ink, #F5F2EA); box-shadow: inset 0 0 0 1px rgba(245, 242, 234, .7); }
-nav.top .links a.pill:hover, nav.top .links a.pill[aria-current] { background: var(--ink, #F5F2EA); color: #0b0b0d; }
+nav.top .links a.pill:hover, nav.top .links a.pill[aria-current] { background: var(--ink, #F5F2EA); color: var(--ground, #0b0b0d); }
 body > footer { color: #a9a59c; }
 body > footer .who { line-height: 1.6; } body > footer .who strong { font-weight: 500; color: var(--ink, #F5F2EA); }
 @media (max-width: 560px) {
@@ -170,7 +170,7 @@ body > footer .who { line-height: 1.6; } body > footer .who strong { font-weight
   .offers { padding: 96px 40px; }
   .offers .in { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (hover: hover) and (pointer: fine) { .offers .tile:hover { background: #19191d; } }
+@media (hover: hover) and (pointer: fine) { .offers .tile:hover { background: color-mix(in srgb, var(--raised) 94%, var(--ink)); } }
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e155ba4216a34b21b859f42ce67b9078"}'></script>
 </head>
