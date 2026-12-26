@@ -30,8 +30,8 @@
 <link rel="alternate" type="application/rss+xml" title="soulsensis essays" href="https://soulsensis.com/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="soulsensis podcast" href="https://soulsensis.com/podcast/feed.xml">
 <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/fonts/fonts.css"></noscript>
-<link rel="stylesheet" href="/site.css?v=b3bf0c34">
-<link rel="preload" as="image" href="/prints/valley.jpg">
+<link rel="stylesheet" href="/site.css?v=c9ae677a">
+<link rel="preload" as="image" href="/prints/valley.jpg" fetchpriority="high">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Prints of my photographs · soulsensis", "url": "https://soulsensis.com/prints/", "description": "I took and edited these photographs. Tell me which one you'd want, on paper or canvas, and how big. Your soul knows best.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://soulsensis.com/#site", "name": "soulsensis", "url": "https://soulsensis.com/"}, "publisher": {"@id": "https://soulsensis.com/#author"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://soulsensis.com/"}, {"@type": "ListItem", "position": 2, "name": "Prints", "item": "https://soulsensis.com/prints/"}]}]</script>
 <style>
 .mny { padding-top: clamp(40px, 7vw, 80px); }
@@ -48,7 +48,7 @@
 .mny .price { margin: 0 0 18px; font: 400 18px/1.4 var(--serif); color: #ebe7de; }
 .mny .price b { font-weight: 400; font-size: 28px; color: var(--ink); margin-right: 10px; }
 .mny .btn { padding: 0 28px; min-height: 52px; font-size: 16px; }
-.mny .btn .logo-full { display: none; }   /* Gumroad's script adds an empty span that pushes the label off centre */
+.mny .btn .logo-full { display: none; }
 .mny .how { margin: 12px 0 0; font: 400 15px/1.5 var(--sans); color: #d0ccc3; }
 .mny .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 34px 0 0; }
 .mny .ways a { display: flex; flex-direction: column; padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); text-decoration: none; }
@@ -146,6 +146,7 @@
 .prints .pick input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (hover: hover) { .prints .pick input:hover + span { border-color: var(--ink); } }
 .prints .want .btn { margin-top: 14px; }
+.prints .addr { font-weight: 500; }
 .prints .how-it p { margin: 0 0 14px; max-width: 680px; }
 @media (max-width: 899px) {
   .prints .open { gap: 14px; } .prints .open .intro .says { font-size: 17px; line-height: 1.45; margin-top: 10px; }
@@ -192,7 +193,7 @@
 <p class="body">Every size is the whole photo with nothing cropped. Where the shape is a little different, there's a thin white edge.</p>
 <p class="how">No mail app? Write to <b class="addr">hello@soulsensis.com</b> from any email and tell me the name of the photo.</p>
 <p class="sign" style="margin:34px 0 0">Your soul knows best.</p>
-<p class="others" style="justify-content:flex-start;margin-top:14px"><a href="/book.html">The book</a><a href="/conversation/">A conversation</a><a href="/start/">Free reading</a></p>
+<p class="others" style="justify-content:flex-start;margin-top:14px"><a href="/book.html">The book</a><a href="/conversation/">A conversation</a><a href="/essays.html">Essays</a></p>
 </section>
 </div></main>
 <script>
@@ -210,7 +211,7 @@
 <footer class="g"><div class="wrap">
   <span class="who"><strong>soulsensis</strong> · written by a human<br>Writing to save time for our younger selves.</span>
   <span class="links"><a href="/book.html">The book</a><a href="/conversation/">A conversation</a><a href="/question/">Leave a question</a><a href="/journal/">Journal</a><a href="/prints/">Prints</a><a href="/reading/">Free reading</a></span>
-  <span class="links"><a href="https://www.youtube.com/@soulsensis" rel="noopener">YouTube</a><a href="https://www.instagram.com/soulsensis/" rel="noopener">Instagram</a><a href="mailto:hello@soulsensis.com">hello@soulsensis.com</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span>
+  <span class="links"><a href="https://www.instagram.com/soulsensis/" rel="noopener">Instagram</a><a href="mailto:hello@soulsensis.com">hello@soulsensis.com</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span>
   <p class="help">Struggling right now? <a href="https://findahelpline.com" rel="noopener">findahelpline.com</a> lists free help where you live.</p>
 </div></footer>
 <script>

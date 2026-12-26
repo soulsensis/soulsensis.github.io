@@ -99,11 +99,11 @@
 <meta name="apple-mobile-web-app-title" content="soulsensis">
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="preload" as="image" href="book/3d/front-white.webp" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="book/3d/front-white-860.webp 860w, book/3d/front-white.webp 1258w" imagesizes="(min-width: 900px) 440px, 66vw" fetchpriority="high">
 <link rel="alternate" type="application/rss+xml" title="soulsensis essays" href="https://soulsensis.com/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="soulsensis podcast" href="https://soulsensis.com/podcast/feed.xml">
 <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/fonts.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/fonts/fonts.css"></noscript>
-<link rel="stylesheet" href="/landing.css?v=5db3431e">
+<link rel="stylesheet" href="/landing.css?v=eb706f8c">
 <style id="shared">
 nav.top { position: static; padding-top: env(safe-area-inset-top, 0px); background: var(--ground, #0b0b0d); border-bottom: 1px solid var(--line); font-family: var(--sans); }
 nav.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: 680px; height: auto; min-height: 56px; margin: 0 auto; }
@@ -111,8 +111,7 @@ nav.top .wrap { display: flex; justify-content: space-between; align-items: cent
 nav.top .links { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #c9c5bc; }
 nav.top .links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 8px; text-decoration: none; white-space: nowrap; transition: color .2s; }
 nav.top .links a:hover, nav.top .links a[aria-current] { color: var(--ink); }
-/* 14 Nov 2026 (Antigravity's site plan P7): a phone keeps every link of the bar. The mark and the button hold the first
-   row; the book and the conversation take a second, short row under them, so nothing folds away. */
+
 @media (max-width: 560px) {
   nav.top .wrap { flex-wrap: wrap; row-gap: 0; justify-content: flex-start; }
   nav.top .wrap::after { content: ""; order: 1; flex-basis: 100%; }
@@ -120,28 +119,25 @@ nav.top .links a:hover, nav.top .links a[aria-current] { color: var(--ink); }
   nav.top .wrap .links a.pill { order: 1; margin-left: auto; }
   nav.top .wrap .links a.nbk, nav.top .wrap .links a.far { order: 2; min-height: 40px; padding: 0 16px 0 0; justify-content: flex-start; }
 }
-/* 12 Nov 2026 (author: "a landing sales page ... premium feel and sales focused"): the bar's one button, white, at its right: the book */
+
 nav.top .links a.pill { min-height: 44px; margin-left: 10px; padding: 0 18px; border-radius: 999px; background: var(--ink, #F5F2EA); color: #0b0b0d; font-weight: 500; position: relative; transition: background .2s; }
 nav.top .links a.pill:hover, nav.top .links a.pill[aria-current] { background: #fff; color: #0b0b0d; }
 .btn.pill, a.pill-lg { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 28px; border-radius: 999px; background: var(--ink, #F5F2EA); color: #0b0b0d; font-family: var(--sans); font-size: 15px; font-weight: 500; text-decoration: none; transition: background .2s; }
 .btn.pill:hover, a.pill-lg:hover { background: #fff; }
-/* 13 Nov 2026 evening: one bar on every page; a phone keeps the book and the button, the conversation folds away first */
+
 @media (max-width: 400px) { nav.top .links a { padding: 0 6px; } nav.top .links a.pill { margin-left: 4px; padding: 0 14px; } .mark { gap: 8px; letter-spacing: .18em; } }
-/* 11 Nov 2026, the critics' round: on a wide screen the bar and the footer are as wide as the stage (1080 px), so the logo's
-   geometry and the book sit inside the page's frame; what is read keeps its 680 px measure, centred under it */
+
 @media (min-width: 960px) { nav.top .wrap, body > footer .wrap { max-width: 1080px; } }
 body > footer { border-top: 1px solid var(--line); padding-block: 30px calc(40px + env(safe-area-inset-bottom, 0px)); font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); }
 body > footer .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 10px; max-width: 680px; margin: 0 auto; }
-@media (min-width: 960px) { body > footer .wrap { max-width: 1080px; } }   /* 13 Nov 2026 evening: after the 680 rule, so the stage width wins (it never did) */
+@media (min-width: 960px) { body > footer .wrap { max-width: 1080px; } }
 body > footer .links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 body > footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; transition: color .2s; }
 body > footer a:hover { color: var(--ink); }
 body > footer .links a { position: relative; } body > footer .links a::after { content: ""; position: absolute; inset: 0 -5px; }
 body > footer .help { margin: 6px 0 0; line-height: 1.6; }
 body > footer .help a { display: inline; min-height: 0; text-decoration: underline; text-underline-offset: 3px; }
-/* 14 Nov 2026, the 9.5 loop (Hydrogen as the customer, every page): the bar's button is an outline, so the page's own
-   action is the one solid button on a screen; the footer says who this is, and on a phone its links sit in two even
-   columns instead of rows that orphan one word. */
+
 nav.top .links a.pill { background: transparent; color: var(--ink, #F5F2EA); box-shadow: inset 0 0 0 1px rgba(245, 242, 234, .7); }
 nav.top .links a.pill:hover, nav.top .links a.pill[aria-current] { background: var(--ink, #F5F2EA); color: var(--ground, #0b0b0d); }
 body > footer { color: #a9a59c; }
@@ -150,14 +146,13 @@ body > footer .who { line-height: 1.6; } body > footer .who strong { font-weight
   body > footer .links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
   body > footer .links a { min-height: 40px; }
 }
-/* 15 Nov 2026 (the 9.5 loop: every cold judge of every page named the phone's two-row bar first): one row on a phone.
-   The mark, the book and the button stay; the conversation folds away first (his 13 Nov order) and stays in the footer. */
+
 @media (max-width: 560px) { nav.top .wrap { flex-wrap: nowrap; justify-content: space-between; } nav.top .wrap::after { content: none; }
   nav.top .links { display: flex; } nav.top .wrap .links a.far { display: none; }
   nav.top .wrap .links a.nbk { order: 0; min-height: 44px; padding: 0 8px; justify-content: center; } nav.top .wrap .links a.pill { order: 0; margin-left: 4px; padding: 0 14px; } }
 @media (max-width: 400px) { .mark { font-size: 13px; letter-spacing: .14em; } nav.top .wrap .links a.pill { padding: 0 12px; } }
-@media (max-width: 372px) { nav.top .wrap .links a.nbk { display: none; } }   /* the narrowest phones: the mark and the button */
-/* The closing row of offers. */
+@media (max-width: 372px) { nav.top .wrap .links a.nbk { display: none; } }
+
 .offers { border-top: 1px solid var(--line); padding: 64px 20px; }
 .offers .in { display: grid; gap: 12px; max-width: 1160px; margin: 0 auto; }
 .offers .tile { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; border-radius: 14px; background: var(--raised); color: var(--ink); text-decoration: none; transition: background-color .15s ease-out; }
@@ -180,13 +175,9 @@ body > footer .who { line-height: 1.6; } body > footer .who strong { font-weight
   <div class="links"><a class="nbk" href="/book.html">The book</a><a class="far" href="/conversation/">A conversation</a><a class="pill" href="/#notify">Join the book list</a></div>
 </div></nav>
 <!--/NAV-->
-<!-- 14 Nov 2026: the home page as a landing page for the book (docs/specs/site-build-2026-11-14.md). The first screen and
-     the four pinned scenes are made by soulsensis/site_landing.py at the markers below; its settings and the cover
-     pictures are docs/site-src/landing.json. Every sentence is his, from the book, or a plain label; the label and the
-     line under the title are marketing words written for his check (the spec lists each). -->
 <main id="main">
   <!--HERO--><section class="hero g" aria-labelledby="hero-h"><div class="stage">
-    <div class="cover-col"><div class="cover"><img data-cv="white" src="book/3d/front-white.webp" width="1258" height="2000" fetchpriority="high" decoding="async" draggable="false" alt="The bone cover of Your soul knows best, by soulsensis: the title and the line Sit still enough to hear it in black serif type, above a large flower of life drawn in black line with a red centre"><img data-cv="black" src="book/3d/front-black.webp" width="1400" height="2000" loading="lazy" decoding="async" draggable="false" alt="The black cover of Your soul knows best, by soulsensis: the title and the line Sit still enough to hear it in bone serif type, above a large flower of life drawn in bone line with a red centre"></div><fieldset class="swatch" aria-label="The cover"><label class="dot white"><input type="radio" name="cover" id="cv-white" value="white" checked aria-label="Bone cover"><span aria-hidden="true"></span></label><label class="dot black"><input type="radio" name="cover" id="cv-black" value="black" aria-label="Black cover"><span aria-hidden="true"></span></label></fieldset></div>
+    <div class="cover-col"><div class="cover"><img data-cv="white" src="book/3d/front-white.webp" srcset="book/3d/front-white-860.webp 860w, book/3d/front-white.webp 1258w" sizes="(min-width: 900px) 440px, 66vw" width="1258" height="2000" fetchpriority="high" decoding="async" draggable="false" alt="The bone cover of Your soul knows best, by soulsensis: the title and the line Sit still enough to hear it in black serif type, above a large flower of life drawn in black line with a red centre"><img data-cv="black" src="book/3d/front-black.webp" srcset="book/3d/front-black-860.webp 860w, book/3d/front-black.webp 1400w" sizes="(min-width: 900px) 440px, 66vw" width="1400" height="2000" loading="lazy" decoding="async" draggable="false" alt="The black cover of Your soul knows best, by soulsensis: the title and the line Sit still enough to hear it in bone serif type, above a large flower of life drawn in bone line with a red centre"></div><fieldset class="swatch" aria-label="The cover"><label class="dot white"><input type="radio" name="cover" id="cv-white" value="white" checked aria-label="Bone cover"><span aria-hidden="true"></span></label><label class="dot black"><input type="radio" name="cover" id="cv-black" value="black" aria-label="Black cover"><span aria-hidden="true"></span></label></fieldset></div>
     <div class="copy">
       <h1 id="hero-h">Your soul knows best.</h1>
       <p class="line">The book I wish someone had handed me at twenty-five.</p>
@@ -197,12 +188,12 @@ body > footer .who { line-height: 1.6; } body > footer .who strong { font-weight
   </div></section><!--/HERO-->
   <!--TURN--><!--/TURN-->
 
+  <!--WATCH--><!--/WATCH-->
   <!--SAID--><section class="said g" aria-labelledby="said-h"><div class="stage">
     <h2 class="label" id="said-h">Messages from readers of the original online posts, years before the book</h2>
     <div class="quotes"><blockquote>“Thank you so much for posting this. I was overthinking and spiraling as I was trying to go to sleep tonight and reading this brought me back down to earth. I’m so happy I saw this :’)”<cite>Anonymous reader, on an early online post</cite></blockquote><blockquote>“i saw the title, and ive been in a bit of a dark place for the last few months, and im finding it so hard to get back on track. but your words really, i dont know, gave me a great sense of relief. very soothing.”<cite>Anonymous reader, on an early online post</cite></blockquote><blockquote>“They still haven’t apologized for hurting me but I’ve realized I can’t make them do anything they don’t want to do or maybe they feel like they didn’t do anything wrong. I just feel better for taking responsibility for my own actions. I am still hurt but I feel at peace.”<cite>Anonymous reader, on an early online post</cite></blockquote></div>
   </div></section><!--/SAID-->
   <!--OPEN--><!--/OPEN-->
-  <!--WATCH--><!--/WATCH-->
   <section class="who g" aria-labelledby="who-h"><div class="stage">
     <svg class="mark-art" data-draw viewBox="-62 -62 124 124" aria-hidden="true"><circle r="13" fill="#E63946" fill-opacity=".22"/><g fill="none" class="ink" stroke="#F5F2EA"><g stroke-width=".58" stroke-opacity=".75"><circle cx="0.00" cy="0.00" r="20"/><circle cx="20.00" cy="0.00" r="20"/><circle cx="10.00" cy="17.32" r="20"/><circle cx="-10.00" cy="17.32" r="20"/><circle cx="-20.00" cy="0.00" r="20"/><circle cx="-10.00" cy="-17.32" r="20"/><circle cx="10.00" cy="-17.32" r="20"/><circle cx="40.00" cy="0.00" r="20"/><circle cx="20.00" cy="34.64" r="20"/><circle cx="-20.00" cy="34.64" r="20"/><circle cx="-40.00" cy="0.00" r="20"/><circle cx="-20.00" cy="-34.64" r="20"/><circle cx="20.00" cy="-34.64" r="20"/><circle cx="30.00" cy="17.32" r="20"/><circle cx="0.00" cy="34.64" r="20"/><circle cx="-30.00" cy="17.32" r="20"/><circle cx="-30.00" cy="-17.32" r="20"/><circle cx="-0.00" cy="-34.64" r="20"/><circle cx="30.00" cy="-17.32" r="20"/></g><circle r="60" stroke-width=".67"/></g><circle r="1.9" fill="#E63946"/></svg>
     <div class="read">
@@ -213,7 +204,7 @@ body > footer .who { line-height: 1.6; } body > footer .who strong { font-weight
     </div>
   </div></section>
 
-  <!--SHELF--><section class="scene shelf g" id="notify" aria-labelledby="shelf-h" style="--len:var(--shelf-len)"><div class="pin">
+  <!--SHELF--><section class="scene shelf g" aria-labelledby="shelf-h" style="--len:var(--shelf-len);position:relative"><span id="notify" style="position:absolute;top:40%" aria-hidden="true"></span><div class="pin">
     <div class="wall"><div class="row" role="img" aria-label="The book on a shelf"><div class="vol v0"><div class="b3d"><div class="face fr"><img data-cv="white" src="book/print/front-white.webp" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" alt=""><img data-cv="black" src="book/print/front-black.webp" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" alt=""></div><div class="face sp"><img data-cv="white" src="book/print/spine-white.webp" width="133" height="1800" loading="lazy" decoding="async" draggable="false" alt=""><img data-cv="black" src="book/print/spine-black.webp" width="133" height="1800" loading="lazy" decoding="async" draggable="false" alt=""></div><div class="face bk"></div></div></div></div><div class="board" aria-hidden="true"></div></div>
     <div class="close">
       <h2 id="shelf-h">Feel at home again.</h2>
@@ -222,13 +213,13 @@ body > footer .who { line-height: 1.6; } body > footer .who strong { font-weight
       <form class="tell" method="post" action="https://soulsensis-launch-line.launch-line.workers.dev/"><p class="note">Leave your email and I will write to you once, on the day the book is out.</p><div class="row"><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="Your email" aria-label="Your email"><button class="act-btn" type="submit">Tell me the day it is out</button></div><p class="fine back" role="status" aria-live="polite"></p><p class="fine what">That one email and nothing else. To be removed, write to hello@soulsensis.com and your address is deleted. <a href="/privacy.html#book-email">How it is kept</a></p></form>
     </div>
   </div></section><!--/SHELF-->
-<nav class="offers" aria-label="Everything here"><div class="in"><a class="tile" href="/book.html"><span class="eyebrow">The book</span><b>Four parts, fourteen essays.</b><span class="more">See all fourteen</span></a><a class="tile" href="/conversation/"><span class="eyebrow">A conversation</span><b>Hear the truth, said with care.</b><span class="more">Ask for a time</span></a><a class="tile" href="/essays.html"><span class="eyebrow">Free reading</span><b>Read me before you trust me.</b><span class="more">Read free</span></a><a class="tile" href="/question/"><span class="eyebrow">Leave a question</span><b>Ask what you would not ask a friend.</b><span class="more">Ask</span></a></div></nav>
+<nav class="offers" aria-label="Everything here"><div class="in"><a class="tile" href="/book.html"><span class="eyebrow">The book</span><b>Four parts, fourteen essays.</b><span class="more">See all fourteen</span></a><a class="tile" href="/conversation/"><span class="eyebrow">A conversation</span><b>Hear the truth, said with care.</b><span class="more">Ask for a time</span></a><a class="tile" href="/essays.html"><span class="eyebrow">Essays</span><b>Read me before you trust me.</b><span class="more">Read free</span></a><a class="tile" href="/question/"><span class="eyebrow">Leave a question</span><b>Ask what you would not ask a friend.</b><span class="more">Ask</span></a></div></nav>
 </main>
 
 <!--FOOTER--><footer class="g"><div class="wrap">
   <span class="who"><strong>soulsensis</strong> · written by a human<br>Writing to save time for our younger selves.</span>
   <span class="links"><a href="/book.html">The book</a><a href="/conversation/">A conversation</a><a href="/question/">Leave a question</a><a href="/journal/">Journal</a><a href="/prints/">Prints</a><a href="/reading/">Free reading</a></span>
-  <span class="links"><a href="https://www.youtube.com/@soulsensis" rel="noopener">YouTube</a><a href="https://www.instagram.com/soulsensis/" rel="noopener">Instagram</a><a href="mailto:hello@soulsensis.com">hello@soulsensis.com</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span>
+  <span class="links"><a href="https://www.instagram.com/soulsensis/" rel="noopener">Instagram</a><a href="mailto:hello@soulsensis.com">hello@soulsensis.com</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></span>
   <p class="help">Struggling right now? <a href="https://findahelpline.com" rel="noopener">findahelpline.com</a> lists free help where you live.</p>
 </div></footer>
 <!--/FOOTER-->
