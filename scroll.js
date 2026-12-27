@@ -41,7 +41,7 @@
   var draws = all("svg[data-draw]").map(function (svg) {
     var cs = all("circle", svg).filter(function (c) { return (c.getAttribute("fill") || c.parentNode.getAttribute("fill") || (c.parentNode.parentNode.getAttribute && c.parentNode.parentNode.getAttribute("fill"))) === "none"; });
     cs.forEach(function (c) { c.setAttribute("pathLength", "1"); c.style.strokeDasharray = "1"; });
-    return { svg: svg, cs: cs, load: svg.getAttribute("data-draw") === "load", t0: 0 };
+    return { svg: svg, cs: cs, load: svg.getAttribute("data-draw") === "load", t0: 0, p: 0 };
   });
   function draw(g, p) {
     var n = g.cs.length;
@@ -66,13 +66,21 @@
       if (max - y < 4) n = g.units.length;                                   // the foot of the page: nothing is left waiting
       for (; g.n < n; g.n++) g.units[g.n].classList.add("lit");
     });
+    if (shelf && shelf.getBoundingClientRect().top < vh * .62) { shelf.classList.remove("waits"); shelf = null; }
     draws.forEach(function (g) {
       if (g.load) return;
       var r = g.svg.getBoundingClientRect(); if (r.bottom < -vh * .5 || r.top > vh * 1.5) return;
-      draw(g, clamp((vh * .96 - r.top) / (vh * .5 + r.height * .5)));
+      // whole by the time its middle is just under the middle of the screen, where the words beside it are read; what is drawn stays drawn on the way
+      // back up ("you need to time the scroll so that this logo gets drawn at the right time", 27 Dec 2026)
+      var p = clamp((vh * .96 - r.top) / (vh * .34 + r.height * .5));
+      if (p > g.p) { g.p = p; draw(g, p); }
     });
   }
   function ask() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  draws.forEach(function (g) { if (!g.load) draw(g, 0); });
+  // the book on its shelf comes in once and then stays: it never leaves again on the way back up (27 Dec 2026)
+  var shelf = d.querySelector(".shelf");
+  if (shelf) shelf.classList.add("waits");
   addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); addEventListener("load", ask); frame();
   draws.forEach(function (g) { if (g.load) draw(g, 0); });
   requestAnimationFrame(opening);
