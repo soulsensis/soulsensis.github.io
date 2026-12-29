@@ -69,8 +69,8 @@
 <h1>Hear the truth, said with care.</h1>
 <div class="booking">
 <p class="price">A$120 for 60 minutes, or 4 sessions for A$440, valid 6 months. In Australia Gumroad adds GST at the checkout, so an hour comes to A$132.</p>
-<a class="btn primary" href="https://soulsensis.gumroad.com/l/conversation-60-minutes" rel="noopener">Book a conversation</a>
-<p class="how">Choose a time. You pay when you book. For the 4 sessions, write to <b class="addr">hello@soulsensis.com</b>.</p>
+<a class="btn primary" href="https://soulsensis.gumroad.com/l/conversation-60-minutes" rel="noopener" data-pay-here>Book a conversation</a>
+<p class="how">Choose a time. You pay when you book. For the 4 sessions, write to <b class="addr">hello@soulsensis.com</b>. Pay by card, Apple Pay or Google Pay.</p>
 </div>
 <p class="says">Your friends don&#x27;t always tell you the truth. They love you, and they don&#x27;t want to hurt you or lose you. Here, neither of us knows the other. There is nothing to lose, so you will hear the truth, said with care, from someone who has lived it.</p>
 <h2 class="label">What happens in the 60 minutes</h2>
@@ -104,5 +104,22 @@
 })();
 </script>
 <script src="/scroll.js" defer></script>
-</body>
+<script>
+document.querySelector("a[data-pay-here]").addEventListener("click", function open(e) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  var a = this, s = document.createElement("script"), t = Date.now(), said = a.textContent;
+  a.removeEventListener("click", open);
+  a.textContent = "Opening the calendar";
+  s.src = "https://gumroad.com/js/gumroad.js";
+  document.body.appendChild(s);
+  var w = setInterval(function () {
+    var ready = a.querySelector(".logo-full");
+    if (!ready && Date.now() - t < 5000) return;
+    clearInterval(w);
+    a.firstChild.textContent = said;
+    if (ready) a.click(); else location.href = a.href;
+  }, 60);
+});
+</script></body>
 </html>
