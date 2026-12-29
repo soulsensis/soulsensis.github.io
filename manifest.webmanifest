@@ -2,7 +2,7 @@
  "id": "/app/",
  "name": "soulsensis",
  "short_name": "soulsensis",
- "description": "Today's reading, the book, the newest film and a question, one tap from your home screen.",
+ "description": "Today's reading, the book, the newest video and a question, one tap from your home screen.",
  "start_url": "/app/?utm_source=homescreen",
  "scope": "/",
  "display": "standalone",
