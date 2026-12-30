@@ -1,6 +1,6 @@
 // soulsensis app (14 Nov 2026, docs/specs/app-2026-11-14.md): pages come fresh from the network when online; the app's
 // start page, the book and anything read before also open offline. A page never read offline falls back to the app.
-const C = "ss-v4";
+const C = "ss-v5";
 const CORE = ["/app/", "/book.html", "/site.css", "/landing.css", "/pixel.css", "/fonts/fonts.css", "/manifest.webmanifest",
   "/app-192.png", "/apple-touch-icon.png", "/book/3d/front-white.webp", "/book/3d/front-white-860.webp", "/book-3d.jpg"];
 self.addEventListener("install", (e) => {
